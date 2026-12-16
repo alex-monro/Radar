@@ -1,6 +1,10 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // This folder is the project root. Without this, a stray package-lock.json
+  // higher up (for example in the home folder) makes Next pick that folder
+  // as the root, and it then tries to watch everything inside it.
+  turbopack: { root: __dirname },
   // Keep these out of the server bundle and load them from node_modules at
   // runtime. playwright-core ships a data file (browsers.json) that the
   // bundler doesn't trace, so bundling it produces a function that crashes with
