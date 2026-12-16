@@ -14,6 +14,15 @@ const Nav = () => {
         <span className="text-muted hidden sm:inline">a gravity tool</span>
       </div>
       <div className="flex items-center gap-4">
+        {/* Jumps to the Radar MCP section on the home page, from any page.
+            "for developers" is dropped on phones to leave room. */}
+        <Link
+          href="/#radar-mcp"
+          className="whitespace-nowrap text-sm font-medium underline-offset-4 hover:underline"
+        >
+          Radar MCP
+          <span className="text-muted hidden sm:inline"> for developers</span>
+        </Link>
         <Github />
       </div>
     </nav>
