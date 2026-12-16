@@ -6,7 +6,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "dev": "op run --environment t3xjsnfbvkoj4iyz3lvupt2sae -- next dev"
+    "dev": "next dev"
   },
   "dependencies": {
     "@axe-core/playwright": "^4.12.1",
