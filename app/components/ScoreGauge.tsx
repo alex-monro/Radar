@@ -24,7 +24,7 @@ const ScoreGauge = ({ score }: Props) => {
 
   return (
     <div className="flex flex-col items-center">
-      <svg width="200" height="112" viewBox="0 0 200 112" className="overflow-visible">
+      <svg width="200" height="112" viewBox="0 0 200 112" className="overflow-visible" aria-hidden="true">
         <path
           d={TRACK_PATH}
           fill="none"

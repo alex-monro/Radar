@@ -90,7 +90,7 @@ const ScanForm = () => {
         Enter a website URL
       </label>
       <div
-        className={`flex border rounded-lg overflow-hidden ${
+        className={`flex border rounded-lg overflow-hidden has-[input:focus-visible]:ring-2 has-[input:focus-visible]:ring-gray-900 has-[input:focus-visible]:ring-offset-2 ${
           error ? "border-red-500" : "border-fg"
         }`}
       >

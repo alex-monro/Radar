@@ -1,10 +1,24 @@
-import React from "react";
+import React, { useEffect, useRef } from "react";
 import styled from "styled-components";
 
 const Loader = () => {
+  // The rings and rotating words are visual only. Screen readers get one
+  // plain status line instead. The text is written after mount, not rendered
+  // with the page, because a live region only announces changes made once it
+  // exists. React renders the <p> empty and never touches its text again.
+  const statusRef = useRef<HTMLParagraphElement>(null);
+  useEffect(() => {
+    if (statusRef.current) {
+      statusRef.current.textContent =
+        "Scanning the page. This can take up to a minute.";
+    }
+  }, []);
+
   return (
     <div className="flex flex-col items-center gap-8">
-      <StyledWrapper>
+      <h1 className="sr-only">Scanning your page</h1>
+      <p ref={statusRef} role="status" className="sr-only" />
+      <StyledWrapper aria-hidden="true">
         <svg viewBox="0 0 240 240" height={240} width={240} className="pl">
           <circle
             strokeLinecap="round"
@@ -55,7 +69,7 @@ const Loader = () => {
         </svg>
       </StyledWrapper>
 
-      <WordsWrapper>
+      <WordsWrapper aria-hidden="true">
         <div className="card">
           <div className="loader">
             <div className="words">
@@ -103,6 +117,24 @@ const StyledWrapper = styled.div`
   .pl__ring--d {
     animation-name: ringD;
     stroke: #000000;
+  }
+
+  /* Reduced motion: suppress the movement, never the message. The rings stop
+     drawing and sit whole, with a slow fade (opacity, not movement) so the
+     screen still reads as working rather than frozen. */
+  @media (prefers-reduced-motion: reduce) {
+    .pl__ring {
+      animation: plPulse 2.4s ease-in-out infinite;
+      stroke-dasharray: none;
+      stroke-dashoffset: 0;
+      stroke-width: 12;
+    }
+  }
+
+  @keyframes plPulse {
+    50% {
+      opacity: 0.35;
+    }
   }
 
   /* Animations */
@@ -345,6 +377,13 @@ const WordsWrapper = styled.div`
        second line and spill out of its fixed-height slot. */
     white-space: nowrap;
     animation: spin_4991 15s infinite;
+  }
+
+  /* Reduced motion: the phrases stop rolling; the first one stays put. */
+  @media (prefers-reduced-motion: reduce) {
+    .word {
+      animation: none;
+    }
   }
 
   /* Tablet and up: the original desktop sizing, unchanged. */

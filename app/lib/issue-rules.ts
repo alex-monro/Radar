@@ -7,7 +7,9 @@ import type { Finding } from "@/app/types";
 
 // Full class strings per severity, written out so Tailwind's scanner sees
 // them. Text colors meet WCAG AA contrast, since Radar has to pass its own
-// bar. `rank` controls sort order: critical first.
+// bar. Badges hold white 12px numbers, so each badge shade is at least 4.5:1
+// on white (orange-600 was 3.6:1 and amber-600 3.2:1, so they moved to 700).
+// `rank` controls sort order: critical first.
 const IMPACTS: Record<
   string,
   { rank: number; chip: string; border: string; badge: string; fill: string }
@@ -23,14 +25,14 @@ const IMPACTS: Record<
     rank: 1,
     chip: "bg-orange-100 text-orange-900",
     border: "border-orange-500",
-    badge: "bg-orange-600",
+    badge: "bg-orange-700",
     fill: "bg-orange-500/10",
   },
   moderate: {
     rank: 2,
     chip: "bg-amber-100 text-amber-900",
     border: "border-amber-500",
-    badge: "bg-amber-600",
+    badge: "bg-amber-700",
     fill: "bg-amber-500/10",
   },
   minor: {
